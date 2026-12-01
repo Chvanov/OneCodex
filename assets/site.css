@@ -126,11 +126,13 @@ h3{font-weight:600}
 
 /* ---------- Ключевое преимущество + карусель ---------- */
 .key-adv{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;background:var(--card);border-radius:var(--radius);padding:40px 44px;margin-bottom:24px}
-.key-adv .ka-mark{font-size:60px;font-weight:600;line-height:1;letter-spacing:-.05em;color:var(--accent)}
 .key-adv h3{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.03em;margin:0}
 .key-adv p{margin:10px 0 0;font-size:18px;color:var(--muted)}
+
+.car-counter{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--text);margin:0 8px}
+.car-counter span{line-height:1}
 .carousel{position:relative}
-.car-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none}
+.car-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px, 33.33%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none}
 .car-track::-webkit-scrollbar{display:none}
 .adv{scroll-snap-align:start;border-radius:var(--radius);padding:32px;background:var(--card);min-height:270px;display:flex;flex-direction:column}
 .adv .adv-ic{font-size:26px;width:56px;height:56px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:center;margin-bottom:auto}
