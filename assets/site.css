@@ -440,3 +440,32 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);f
   font-weight:500;
   margin-left:6px;
 }
+
+/* ---------- FAQ (аккордеон) ---------- */
+#faq{padding:80px 0}
+.faq-list{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-item[open]{border-color:var(--accent)}
+.faq-item summary{padding:22px 26px;list-style:none;cursor:pointer;font-size:19px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:12px}
+.faq-item summary:hover{color:var(--link)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex:none;transition:border-color .2s}
+.faq-item[open] summary::before{border-color:var(--accent)}
+.faq-item[open] summary::after{transform:rotate(180deg)}
+.faq-item .faq-answer{padding:0 26px 22px 52px;color:var(--muted);font-size:17px;line-height:1.5}
+@media(max-width:480px){
+  .faq-item summary{font-size:17px;padding:18px 20px}
+  .faq-item .faq-answer{padding:0 20px 18px 44px;font-size:16px}
+  #faq{padding:60px 0}
+}
+@media(max-width:380px){
+  .agency-list li{font-size:17px}
+  .faq-item .faq-answer{padding:0 16px 16px 40px}
+  .faq-item summary{font-size:16px;padding:16px 18px}
+  .faq-item .faq-answer p{font-size:15px}
+}
+@media(max-width:375px){
+  .agency-list li{font-size:16px}
+  .btn-lg{font-size:16px;padding:15px 24px}
+  h2{font-size:clamp(32px,5vw,64px)}
+}
