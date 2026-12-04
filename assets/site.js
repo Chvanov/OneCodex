@@ -305,5 +305,88 @@
         setTimeout(updateFormFields,0);
       });
     }
+  /* ---------- Fallback при ошибке отправки формы ---------- */
+  (function(){
+    // Добавляем обработчик submit на форму с fallback-блоком
+    document.addEventListener('DOMContentLoaded',function(){
+      var form=document.getElementById('contactForm');
+      if(!form) return;
+
+      var fallbackBlock=null;
+      function getFallbackBlock(name,contact,message){
+        if(fallbackBlock) return fallbackBlock;
+        fallbackBlock=document.createElement('div');
+        fallbackBlock.className='form-error-fallback';
+        fallbackBlock.setAttribute('role','alert');
+        fallbackBlock.setAttribute('aria-live','polite');
+        // Подставляем данные в mailto
+        var bodyText='Имя: '+name+'\nКонтакт: '+contact+'\nСообщение: '+message;
+        fallbackBlock.innerHTML='<p>Сообщение не ушло. Напишите нам напрямую, ответим в течение рабочего дня</p><div class="error-links">'+
+          '<a class="error-link" href="https://t.me/chvanov_ivan" target="_blank" rel="noopener">Написать в Telegram ↗</a>'+
+          '<a class="error-link secondary" href="mailto:hello@onecodex.ru?subject='+encodeURIComponent('Заявка с сайта OneCodex')+
+          '&body='+encodeURIComponent(bodyText)+'">hello@onecodex.ru</a></div>';
+        document.body.appendChild(fallbackBlock);
+        return fallbackBlock;
+      }
+
+      // Показать fallback-блок
+      function showError(name,contact,message){
+        var block=getFallbackBlock(name,contact,message);
+        block.classList.add('visible');
+        // Скрыть через 30 секунд
+        setTimeout(function(){block.classList.remove('visible');},30000);
+      }
+
+      // Обработчик отправки формы
+      form.addEventListener('submit',function(e){
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var submitBtn=form.querySelector('button[type="submit"]')||form.querySelector('input[type="submit"]');
+        if(submitBtn&&typeof submitBtn.disabled!=='undefined') submitBtn.disabled=true;
+
+        var nameInput=form.querySelector('input[name="name"]'),
+            contactInput=form.querySelector('input[name="contact"],input[name="email"],input[name="phone"]'),
+            msgInput=form.querySelector('textarea[name="message"]');
+
+        var name=nameInput?nameInput.value.trim():'',
+            contact=contactInput?contactInput.value.trim():'',
+            message=msgInput?msgInput.value.trim():'',
+            utmSource=window.onecodex_utm?window.onecodex_utm.source:'direct',
+            utmMedium=window.onecodex_utm?window.onecodex_utm.medium:'none',
+            utmCampaign=window.onecodex_utm?window.onecodex_utm.campaign:'',
+            utmContent=window.onecodex_utm?window.onecodex_utm.content:'';
+
+        // Формируем данные для send.php (как в index.html)
+        var fd=new FormData(form);
+        // Добавляем utm-данные в message (как в updateFormFields)
+        var utmInfo='Источник: '+utmSource+'\nКанал: '+utmMedium+'\n';
+        if(utmCampaign) utmInfo+='Кампания: '+utmCampaign+'\n';
+        if(utmContent) utmInfo+='Контент: '+utmContent+'\n';
+        var fullMessage=utmInfo+'\n---\n'+message;
+        fd.set('message',fullMessage);
+
+        // Отправляем fetch с таймаутом 15 секунд
+        var controller=new AbortController();
+        var timeoutId=setTimeout(function(){controller.abort();},15000);
+
+        fetch('send.php',{method:'POST',body:fd,signal:controller.signal})
+          .then(function(r){
+            clearTimeout(timeoutId);
+            if(!r.ok){ // не 2xx
+              throw new Error('HTTP '+r.status+' '+r.statusText);
+            }
+            // Успех: показываем старое подтверждение и ставим цель
+            if(submitBtn&&typeof submitBtn.disabled!=='undefined') submitBtn.disabled=false;
+            if(typeof ym==='function') ym(112188634,'reachGoal','lead_form_success');
+          })
+          .catch(function(err){
+            clearTimeout(timeoutId);
+            // Ошибка: показываем fallback
+            if(submitBtn&&typeof submitBtn.disabled!=='undefined') submitBtn.disabled=false;
+            showError(name,contact,message);
+          });
+      });
+    });
   })();
+
 })();
