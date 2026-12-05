@@ -147,6 +147,11 @@ h3{font-weight:600}
 .car-dots i{width:8px;height:8px;border-radius:99px;background:#c7c7cc;transition:.25s}
 .car-dots i.on{width:28px;background:var(--text)}
 
+/* ---------- Сетка преимуществ (заглушка карусели) ---------- */
+.advantages-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:640px){.advantages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.advantages-grid{grid-template-columns:repeat(3,1fr)}}
+
 /* ---------- Услуги: сетка плиток разного размера ---------- */
 .services{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .service{position:relative;grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border-radius:var(--radius);padding:34px;min-height:270px;transition:transform .3s,box-shadow .3s}
