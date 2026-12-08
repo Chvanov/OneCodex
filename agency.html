@@ -79,12 +79,12 @@
 <header id="header"><div class="container nav">
   <a class="logo" href="#top" aria-label="ONECODEX — на главную">ONE<i>X</i></a>
   <nav class="navlinks" id="navlinks">
-    <a href="#services">Услуги</a><a href="#cases">Работы</a><a href="#process">Процесс</a><a href="index.html#contact">Контакты</a>
+    <a href="#services">Услуги</a><a href="#cases">Работы</a><a href="#process">Процесс</a><a href="#lead-form">Контакты</a>
   </nav>
   <div class="head-contacts">
     <a class="head-link head-phone" href="tel:+79953890192" aria-label="Позвонить +7 995 389-01-92"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="ph-text">+7 995 389-01-92</span></a>
     <a class="head-link head-tg" href="https://t.me/chvanov_ivan" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg><span class="tg-text">Telegram</span></a>
-    <a class="cta-small" href="index.html#contact">Передать задачу →</a>
+    <a class="cta-small" href="#lead-form">Передать задачу →</a>
   </div>
   <button class="burger" type="button" aria-label="Меню" aria-controls="navlinks" aria-expanded="false">☰</button>
 </div></header>
@@ -95,7 +95,56 @@
  <div class="container">
   <h1>Разработка под брендом вашего агентства</h1>
   <p class="hero-sub" style="font-size:clamp(19px,1.7vw,23px);max-width:720px">Production-подрядчик для digital-агентств, IT-компаний и веб-студий: берём техническую часть проекта, вы сохраняете клиента.</p>
-  <div class="buttons" style="margin-top:32px"><a class="btn btn-primary btn-lg" href="index.html#contact">Передать задачу <span class="arr">→</span></a><a class="btn btn-secondary btn-lg" href="https://t.me/chvanov_ivan" target="_blank" rel="noopener">Написать в Telegram ↗</a></div>
+  <div class="buttons" style="margin-top:32px"><a class="btn btn-primary btn-lg" href="#lead-form">Передать задачу <span class="arr">→</span></a><a class="btn btn-secondary btn-lg" href="https://t.me/chvanov_ivan" target="_blank" rel="noopener">Написать в Telegram ↗</a></div>
+ </div>
+</section>
+
+<section id="lead-form-compact" class="contact" aria-label="Форма заявки">
+ <div class="container">
+  <form class="lead-form" data-page="agency" id="lead-form-compact-form" novalidate>
+   <h2 style="margin-top:0">Оставьте заявку — разберёмся за 30 минут</h2>
+   <p style="color:#6e6e73;max-width:520px">Напишите вашу задачу: сайт, интерфейс, интеграция, backend — что угодно. За полчаса оценим и предложим решение.</p>
+   <div class="contact-form">
+    <div class="field" id="f-name">
+     <label for="name-name" style="display:none">Имя или название компании</label>
+     <input type="text" id="name-name" name="name" placeholder="Имя или название компании" autocomplete="name" required aria-required="true">
+     <span class="err" role="alert" aria-live="polite"></span>
+    </div>
+    <div class="field" id="f-contact">
+     <label for="contact-methods" style="display:none">Способ связи</label>
+     <div class="radio-group" id="contact-methods">
+      <label><input type="radio" name="contact_method" value="telegram" checked> Telegram</label>
+      <label><input type="radio" name="contact_method" value="email"> Email</label>
+      <label><input type="radio" name="contact_method" value="phone"> Телефон</label>
+     </div>
+     <div class="contact-input">
+      <label for="contact-value" style="display:none">Контакт для связи</label>
+      <input type="text" id="contact-value" name="contact" placeholder="@username" autocomplete="off" required aria-required="true">
+      <span class="hint" id="h-contact">Например: @chvanov_ivan</span>
+      <span class="err" role="alert" aria-live="polite"></span>
+     </div>
+    </div>
+    <div class="field" id="f-message">
+     <label for="message-text" style="display:none">Опишите задачу</label>
+     <textarea id="message-text" name="message" rows="3" placeholder="Опишите задачу — хотя бы одним предложением" required aria-required="true"></textarea>
+     <span class="err" role="alert" aria-live="polite"></span>
+    </div>
+    <div class="field" id="f-consent">
+     <label class="checkbox">
+      <input type="checkbox" id="consent" name="consent" required aria-required="true">
+      Согласен на обработку персональных данных
+      <span class="err" role="alert" aria-live="polite"></span>
+     </label>
+    </div>
+    <div class="buttons" style="justify-content:flex-start">
+     <button type="submit" id="submit" class="btn btn-primary btn-lg">Отправить задачу →</button>
+    </div>
+    <div class="form-success" role="status" aria-live="polite" style="margin-top:16px;color:#0071e3;font-weight:500;display:none">
+     Спасибо! Свяжемся с вами в течение рабочего дня.
+     <button type="button" class="again" id="againBtn" style="margin-left:10px;border:0;background:none;color:#0066cc;cursor:pointer;font:inherit">Отправить ещё одну задачу</button>
+    </div>
+   </div>
+  </form>
  </div>
 </section>
 
@@ -154,7 +203,7 @@
    </details>
   </div>
   <div class="buttons" style="margin-top:40px">
-   <a class="btn btn-primary btn-lg" href="index.html#contact">Передать задачу <span class="arr">→</span></a>
+   <a class="btn btn-primary btn-lg" href="#lead-form">Передать задачу <span class="arr">→</span></a>
    <a class="btn btn-secondary btn-lg" href="https://t.me/chvanov_ivan" target="_blank" rel="noopener">Написать в Telegram ↗</a>
   </div>
  </div>
@@ -202,10 +251,13 @@
  </div>
 </section>
 
-<section id="contact" class="cta">
- <div class="container"><div class="kicker">Нужен подрядчик</div><h2>Есть проект, который некому разработать?</h2><p>Пришлите ссылку, Figma, ТЗ или пару предложений о задаче. За 30 минут разберёмся и скажем, как сделать.</p>
+<section id="lead-form">
+ <div class="container">
+  <div class="kicker">Нужен подрядчик</div>
+  <h2>Есть проект, который некому разработать?</h2>
+  <p>Пришлите ссылку, Figma, ТЗ или пару предложений о задаче. За 30 минут разберёмся и скажем, как сделать.</p>
   <div class="buttons">
-   <a class="btn btn-primary btn-lg" href="index.html#contact">Передать задачу <span class="arr">→</span></a>
+   <a class="btn btn-primary btn-lg" href="#lead-form">Передать задачу <span class="arr">→</span></a>
    <a class="btn btn-secondary btn-lg" href="https://t.me/chvanov_ivan" target="_blank" rel="noopener">Написать в Telegram ↗</a>
   </div>
   <p style="margin-top:24px;font-size:18px">Или свяжитесь напрямую: <a href="tel:+79953890192">+7 995 389-01-92</a>, <a href="mailto:hello@onecodex.ru">hello@onecodex.ru</a></p>
