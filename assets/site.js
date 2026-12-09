@@ -307,10 +307,11 @@
     }
   /* ---------- Fallback при ошибке отправки формы ---------- */
   (function(){
-    // Добавляем обработчик submit на форму с fallback-блоком
+    // Добавляем обработчик submit на формы с fallback-блоком
     document.addEventListener('DOMContentLoaded',function(){
-      var form=document.getElementById('contactForm');
-      if(!form) return;
+      var forms=[document.getElementById('contactForm'),document.getElementById('lead-form-compact-form')].filter(Boolean);
+      if(!forms.length) return;
+      forms.forEach(function(form){
 
       var fallbackBlock=null;
       function getFallbackBlock(name,contact,message){
@@ -364,6 +365,9 @@
         if(utmContent) utmInfo+='Контент: '+utmContent+'\n';
         var fullMessage=utmInfo+'\n---\n'+message;
         fd.set('message',fullMessage);
+        // Добавляем имя страницы (приоритет data-page, иначе определяем по referrer)
+        var page=form.dataset.page || 'index';
+        fd.set('page',page);
 
         // Отправляем fetch с таймаутом 15 секунд
         var controller=new AbortController();
