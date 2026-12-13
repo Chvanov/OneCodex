@@ -117,77 +117,7 @@
   sw.forEach(function(b){b.addEventListener('click',function(){setHero(b.dataset.v);goal('hero_'+b.dataset.v);});});
   if(/[?&]hero=tech\b/.test(location.search)) setHero('tech');
 
-  /* Карусель преимуществ */
-  document.querySelectorAll('.carousel').forEach(function(car){
-    var track=car.querySelector('.car-track'), prev=car.querySelector('[data-dir="-1"]'), next=car.querySelector('[data-dir="1"]');
-    var counter=car.querySelector('.car-counter'), dots=car.querySelector('.car-dots'), items=track.children;
-    // Счётчик слайдов
-    if(counter){
-      var currentEl=document.createElement('span');
-      var totalEl=document.createElement('span');
-      currentEl.className='current';
-      totalEl.className='total';
-      counter.appendChild(currentEl);
-      counter.appendChild(totalEl);
-    }
-    // Ставим точки
-    if(dots) for(var i=0;i<items.length;i++) dots.appendChild(document.createElement('i'));
-    function step(){return items[0].getBoundingClientRect().width;}
-    function updateUI(){
-      var total=items.length;
-      var max=track.scrollWidth-track.clientWidth;
-      var current=Math.round(track.scrollLeft/step())+1;
-      // Счётчик: текущий / всего (без битых символов)
-      if(counter){currentEl.textContent=current; totalEl.textContent=total;}
-      // Кнопки: disabled на краях
-      if(prev) prev.disabled=track.scrollLeft<=1;
-      if(next) next.disabled=track.scrollLeft>=max-1;
-      // Доты: подсветка текущей
-      if(dots){var idx=Math.round(track.scrollLeft/step());
-        [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===Math.min(idx,items.length-1));});}
-    }
-    // Обработчики кнопок
-    [prev,next].forEach(function(b){ if(b) b.addEventListener('click',function(){
-      track.scrollBy({left:step()*+b.dataset.dir,behavior:'smooth'});
-    }); });
-    // Свайп (touch)
-    var touchStartX=0, touchStartY=0, isTouching=false;
-    track.addEventListener('touchstart',function(e){
-      isTouching=true;
-      touchStartX=e.touches[0].clientX;
-      touchStartY=e.touches[0].clientY;
-    },{passive:true});
-    track.addEventListener('touchmove',function(e){
-      if(!isTouching) return;
-      var dx=e.touches[0].clientX-touchStartX;
-      var dy=e.touches[0].clientY-touchStartY;
-      // Если движение в основном горизонтальное
-      if(Math.abs(dx)>Math.abs(dy)){
-        e.preventDefault();
-        // Свайп без анимации — просто двигаем scroll
-        track.scrollLeft+=dx;
-        touchStartX=e.touches[0].clientX;
-        updateUI();
-      }
-    },{passive:false});
-    track.addEventListener('touchend',function(e){
-      isTouching=false;
-      // После свайпа плавно докручиваем до ближайшей карточки
-      setTimeout(function(){
-        var stepVal=step();
-        var pos=track.scrollLeft;
-        var target=Math.round(pos/stepVal)*stepVal;
-        track.scrollTo({left:target,behavior:'smooth'});
-        updateUI();
-      },100);
-    });
-    // Обновление при скролле/resize
-    track.addEventListener('scroll',updateUI,{passive:true});
-    window.addEventListener('resize',updateUI);
-    updateUI();
-    // Скрыть элементы управления, если карточки помещаются
-    if(track.scrollWidth <= track.clientWidth + 1) car.querySelector('.car-nav').style.display='none';
-  });
+
 
   /* Вкладки кейсов */
   var tabs=document.querySelectorAll('.tab[data-filter]');

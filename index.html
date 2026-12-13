@@ -23,6 +23,17 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  /* ---------- Грид преимуществ (вместо карусели) ---------- */
+  .adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .adv{border-radius:28px;padding:32px;background:#fff;display:flex;flex-direction:column}
+  .adv .adv-ic{font-size:26px;width:56px;height:56px;border-radius:16px;background:#f5f5f7;display:flex;align-items:center;justify-content:center;margin-bottom:auto}
+  .section-dark .adv .adv-ic{background:#fff}
+  .adv h3{font-size:24px;letter-spacing:-.02em;margin:30px 0 8px;font-weight:600}
+  .adv p{margin:0;color:#6e6e73;font-size:16px}
+  @media (max-width:1023px){.adv-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.adv-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <!--header-->
@@ -140,20 +151,13 @@
    <p>Не все подрядчики готовы подключаться частично. Мы готовы: можно отдать только backend, одну интеграцию или весь проект.</p>
    <a class="btn" href="#contact">Обсудить задачу <span class="arr">→</span></a>
   </div>
-  <div class="carousel" aria-roledescription="карусель" aria-label="Преимущества">
-   <div class="car-track" tabindex="0">
+  <div class="adv-grid" aria-label="Преимущества">
     <div class="adv"><div class="adv-ic">🧩</div><h3>Маленькие задачи тоже берём</h3><p>Подключаемся там, где не хватает рук: одна форма, один модуль, один баг.</p></div>
     <div class="adv"><div class="adv-ic">🏷️</div><h3>White label</h3><p>Работаем под брендом агентства. С вашим клиентом можем не контактировать.</p></div>
     <div class="adv"><div class="adv-ic">📋</div><h3>Ваш процесс</h3><p>Работаем в вашем трекере и в привычном формате. Перестраиваться не нужно.</p></div>
     <div class="adv"><div class="adv-ic">📦</div><h3>Чистая передача</h3><p>На выходе код, документация и доступы, которые можно сразу отдать клиенту.</p></div>
     <div class="adv"><div class="adv-ic">🛠️</div><h3>Legacy не пугает</h3><p>Разбираемся в чужом коде, стабилизируем и развиваем без переписывания с нуля.</p></div>
     <div class="adv"><div class="adv-ic">⚙️</div><h3>Широкий стек</h3><p>Python, Go, C++, PHP, React, Vue. Не подгоняем задачу под одну технологию.</p></div>
-   </div>
-   <div class="car-nav" role="group" aria-label="Переключение слайдов">
-    <button type="button" class="car-btn" data-dir="-1" aria-label="Назад">←</button>
-    <div class="car-counter" aria-live="polite"></div>
-    <button type="button" class="car-btn" data-dir="1" aria-label="Вперёд">→</button>
-   </div>
   </div>
  </div>
 </section>
