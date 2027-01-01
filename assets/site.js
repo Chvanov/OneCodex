@@ -359,6 +359,10 @@
 
         // Формируем данные для send.php (как в index.html)
         var fd=new FormData(form);
+        // Добавляем ts (момент отправки) и honeypot
+        fd.set('ts', Date.now());
+        var hp = form.querySelector('input[name="hp_5f3d2a1b"]');
+        fd.set('hp_5f3d2a1b', hp ? hp.value : '');
         // Добавляем utm-данные в message (как в updateFormFields)
         var utmInfo='Источник: '+utmSource+'\nКанал: '+utmMedium+'\n';
         if(utmCampaign) utmInfo+='Кампания: '+utmCampaign+'\n';

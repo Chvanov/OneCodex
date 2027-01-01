@@ -288,6 +288,7 @@
    <div class="contact-links"><a href="mailto:hello@onecodex.ru">✉ hello@onecodex.ru</a><a href="tel:+79953890192">📞 +7 995 389-01-92</a><a href="https://t.me/chvanov_ivan" target="_blank" rel="noopener">✈ @chvanov_ivan в Telegram ↗</a></div>
   </div>
   <form id="contactForm" novalidate>
+   <input type="hidden" name="ts" id="ts">
    <div class="form-body">
 
     <div class="field" id="f-name">
@@ -322,9 +323,11 @@
 
     <!-- honeypot: скрытое поле для ботов, реальные пользователи его не видят -->
     <div aria-hidden="true" class="hp">
-     <label for="website">Не заполняйте это поле</label>
-     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+     <label for="hp_5f3d2a1b">Не заполняйте это поле</label>
+     <input id="hp_5f3d2a1b" name="hp_5f3d2a1b" type="text" tabindex="-1" autocomplete="off">
     </div>
+    <!-- timestamp для защиты от мгновенных заявок -->
+    <input type="hidden" name="ts" id="ts">
 
     <button class="btn btn-primary btn-lg" style="width:100%" type="submit" id="submit">Отправить задачу →</button>
     <div class="formnote" id="status"></div>
@@ -348,6 +351,8 @@
 <script src="assets/site.js"></script>
 <script>
 const form=document.getElementById('contactForm'), status=document.getElementById('status'), submit=document.getElementById('submit');
+// Инициализация ts при загрузке страницы
+document.getElementById('ts').value = Date.now();
 const contact=document.getElementById('contact-value'), hintContact=document.getElementById('h-contact');
 const nameInput=document.getElementById('name'), msgInput=document.getElementById('message');
 /* ---------- Настройки поля «Ваш контакт» ---------- */
@@ -553,6 +558,9 @@ form.addEventListener('submit',async e=>{
    const controller=new AbortController();
    const timeoutId=setTimeout(()=>controller.abort(),8000);
    const data=new FormData(form);
+   data.set('ts', Date.now());
+   var hp = form.querySelector('input[name="hp_5f3d2a1b"]');
+   data.set('hp_5f3d2a1b', hp ? hp.value : '');
    data.append('page',location.href);
    const r=await fetch('send.php',{method:'POST',body:data,signal:controller.signal});
    clearTimeout(timeoutId);
