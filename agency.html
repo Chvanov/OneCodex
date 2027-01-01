@@ -139,6 +139,9 @@
     <div class="buttons" style="justify-content:flex-start">
      <button type="submit" id="submit" class="btn btn-primary btn-lg">Отправить задачу →</button>
     </div>
+    <!-- honeypot и timestamp -->
+    <input type="hidden" name="hp_5f3d2a1b">
+    <input type="hidden" name="ts">
     <div class="form-success" role="status" aria-live="polite" style="margin-top:16px;color:#0071e3;font-weight:500;display:none">
      Спасибо! Свяжемся с вами в течение рабочего дня.
      <button type="button" class="again" id="againBtn" style="margin-left:10px;border:0;background:none;color:#0066cc;cursor:pointer;font:inherit">Отправить ещё одну задачу</button>
@@ -269,6 +272,10 @@
 <footer><div class="container footer"><span>© <span id="year"></span> ONECODEX · Внешний production для агентств</span><a href="mailto:hello@onecodex.ru">hello@onecodex.ru</a><a href="privacy.html">Политика конфиденциальности</a></div></footer>
 <!--/footer-->
 
-<script src="assets/site.js"></script>
+<script>
+// Инициализация ts при загрузке страницы
+document.querySelector('input[name="ts"]').value = Date.now();
+document.querySelector('input[name="hp_5f3d2a1b"]').value = '';
+</script>
 </body>
 </html>
